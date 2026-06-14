@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - Inventory App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Transactions</h1>
+                    <p class="text-muted">Track stock movements</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openTransactionModal()">+ New Transaction</button>
+                </div>
+            </header>
+            
+            <div class="card">
+                <div class="filter-bar">
+                    <div class="form-row" style="margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <select id="filterType" onchange="loadTransactions()">
+                                <option value="">All Types</option>
+                                <option value="IN">Stock IN</option>
+                                <option value="OUT">Stock OUT</option>
+                                <option value="ADJUSTMENT">Adjustment</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Ref #</th>
+                                <th>User</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Record Transaction</h2>
+                <span class="close-modal" onclick="closeTransactionModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="txType">Transaction Type *</label>
+                        <select id="txType" required>
+                            <option value="IN">Stock IN (Receive)</option>
+                            <option value="OUT">Stock OUT (Issue)</option>
+                            <option value="ADJUSTMENT">Stock Adjustment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txProduct">Product *</label>
+                        <select id="txProduct" required></select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="txQuantity">Quantity *</label>
+                            <input type="number" id="txQuantity" min="1" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="txReference">Reference Number</label>
+                            <input type="text" id="txReference" placeholder="e.g. PO-10023">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txNotes">Notes / Reason</label>
+                        <textarea id="txNotes" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeTransactionModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            renderSidebar('transactions');
+            loadTransactions();
+            loadProductsOptions(); // need products for the dropdown
+            
+            document.getElementById('transactionForm').addEventListener('submit', saveTransaction);
+        });
+    </script>
+</body>
+</html>

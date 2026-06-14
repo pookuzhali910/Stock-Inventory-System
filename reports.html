@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Reports</h1>
+                    <p class="text-muted">Inventory Valuation and Reports</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="exportToCSV()"><span class="nav-icon">📊</span> Export CSV</button>
+                </div>
+            </header>
+            
+            <div class="card">
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="reportSearch" placeholder="Search...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table" id="reportTable">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Qty on Hand</th>
+                                <th>Unit Price (₹)</th>
+                                <th>Total Value (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="font-weight: bold; background-color: #f8fafc;">
+                                <td colspan="5" class="text-right">Grand Total:</td>
+                                <td id="grandTotal">₹ 0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            renderSidebar('reports');
+            loadReportData();
+            
+            document.getElementById('reportSearch').addEventListener('input', (e) => {
+                loadReportData(e.target.value);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Inventory App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">📦</div>
+                <h2>Inventory</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/products" class="nav-item">
+                    <span class="nav-icon">🏷️</span>
+                    <span>Products</span>
+                </a>
+                <a href="/transactions" class="nav-item">
+                    <span class="nav-icon">🔁</span>
+                    <span>Transactions</span>
+                </a>
+                <a href="/suppliers" class="nav-item">
+                    <span class="nav-icon">🚚</span>
+                    <span>Suppliers</span>
+                </a>
+                <a href="/reports" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span>Reports</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userInitial">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role" id="userRole">Role</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-outline btn-block mt-3">Logout</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Dashboard Summary</h1>
+                    <p class="text-muted">Overview of your inventory status</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='/transactions'">+ New Transaction</button>
+                </div>
+            </header>
+            
+            <div class="dashboard-cards">
+                <div class="card summary-card gradient-primary">
+                    <div class="card-icon">🏷️</div>
+                    <div class="card-info">
+                        <h3>Total Products</h3>
+                        <div class="card-value" id="totalProducts">-</div>
+                    </div>
+                </div>
+                
+                <div class="card summary-card gradient-success">
+                    <div class="card-icon">💰</div>
+                    <div class="card-info">
+                        <h3>Inventory Value</h3>
+                        <div class="card-value" id="totalValue">-</div>
+                    </div>
+                </div>
+                
+                <div class="card summary-card gradient-danger">
+                    <div class="card-icon">⚠️</div>
+                    <div class="card-info">
+                        <h3>Low Stock Items</h3>
+                        <div class="card-value" id="lowStockCount">-</div>
+                    </div>
+                </div>
+                
+                <div class="card summary-card gradient-info">
+                    <div class="card-icon">🔁</div>
+                    <div class="card-info">
+                        <h3>Today's Activity</h3>
+                        <div class="card-value" id="todayTx">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card grid-col-2">
+                    <div class="card-header">
+                        <h2>Recent Transactions</h2>
+                        <a href="/transactions" class="btn btn-sm btn-outline">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>User</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTxTable">
+                                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Low Stock Alerts</h2>
+                        <a href="/products?low_stock=true" class="btn btn-sm btn-outline">Review</a>
+                    </div>
+                    <ul class="alert-list" id="lowStockList">
+                        <li class="text-center">Loading...</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>

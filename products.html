@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Inventory App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Products</h1>
+                    <p class="text-muted">Manage your inventory items</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+                </div>
+            </header>
+            
+            <div class="card">
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search products by SKU or Name...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Product</h2>
+                <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="productSku">SKU *</label>
+                            <input type="text" id="productSku" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="productName">Name *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory"></select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="productSupplier">Supplier</label>
+                            <select id="productSupplier"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group one-third">
+                            <label for="productUnit">Unit</label>
+                            <input type="text" id="productUnit" value="pcs">
+                        </div>
+                        <div class="form-group one-third">
+                            <label for="productPrice">Unit Price (₹)</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" value="0.00">
+                        </div>
+                        <div class="form-group one-third">
+                            <label for="productReorder">Reorder Level</label>
+                            <input type="number" id="productReorder" min="0" value="10">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            renderSidebar('products');
+            loadProducts();
+            loadCategoriesOptions();
+            loadSuppliersOptions();
+            
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                // simple debounce or just filter client side for Demo
+                loadProducts(e.target.value);
+            });
+            
+            document.getElementById('productForm').addEventListener('submit', saveProduct);
+        });
+    </script>
+</body>
+</html>

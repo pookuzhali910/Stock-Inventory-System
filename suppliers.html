@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers - Inventory App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Suppliers</h1>
+                    <p class="text-muted">Manage your supplier contacts</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openSupplierModal()">+ Add Supplier</button>
+                </div>
+            </header>
+            
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Contact Person</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Lead Time (Days)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersTable">
+                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Supplier Modal -->
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Supplier</h2>
+                <span class="close-modal" onclick="closeSupplierModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="supplierForm">
+                    <input type="hidden" id="supplierId">
+                    <div class="form-group">
+                        <label for="supplierName">Company Name *</label>
+                        <input type="text" id="supplierName" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="contactPerson">Contact Person</label>
+                            <input type="text" id="contactPerson">
+                        </div>
+                        <div class="form-group half">
+                            <label for="supplierPhone">Phone</label>
+                            <input type="text" id="supplierPhone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplierEmail">Email</label>
+                        <input type="email" id="supplierEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplierAddress">Address</label>
+                        <textarea id="supplierAddress" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="leadTimeDays">Lead Time (Days)</label>
+                        <input type="number" id="leadTimeDays" min="0" value="0">
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeSupplierModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Supplier</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            renderSidebar('suppliers');
+            loadSuppliers();
+            
+            document.getElementById('supplierForm').addEventListener('submit', saveSupplier);
+        });
+    </script>
+</body>
+</html>
